@@ -1,0 +1,14 @@
+import pandas as pd
+
+df = pd.read_csv("../data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv")
+
+df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce")
+df.fillna(df["TotalCharges"].median(), inplace=True)
+
+df["Tenure_Group"] = pd.cut(
+    df["tenure"],
+    bins=[0, 12, 24, 48, 72],
+    labels=["New", "Mid", "Long", "Very Long"]
+)
+
+df.to_csv("../data/processed/processed_data.csv", index=False)
